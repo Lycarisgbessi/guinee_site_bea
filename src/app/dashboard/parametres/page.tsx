@@ -1,7 +1,7 @@
 'use client'
 
 import { useCallback, useEffect, useState } from 'react'
-import { Activity, Database, Loader2, Palette, Plus, Save, Trash2 } from 'lucide-react'
+import { Activity, Database, Eye, EyeOff, KeyRound, Loader2, Palette, Plus, Save, Trash2 } from 'lucide-react'
 import { toast } from 'sonner'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { Switch } from '@/components/ui/switch'
@@ -39,8 +39,11 @@ export default function SettingsPage() {
   const [redirects, setRedirects] = useState<RedirectRow[]>([])
   const [newRedirect, setNewRedirect] = useState({ fromPath: '', toPath: '' })
   const [logs, setLogs] = useState<LogRow[]>([])
-  const [profile, setProfile] = useState<{ name?: string; bio?: string; currentPassword?: string; newPassword?: string }>({})
+  const [profile, setProfile] = useState<{ name?: string; bio?: string }>({})
   const [savingProfile, setSavingProfile] = useState(false)
+  const [pwd, setPwd] = useState({ current: '', next: '', confirm: '' })
+  const [showPwd, setShowPwd] = useState(false)
+  const [changingPwd, setChangingPwd] = useState(false)
   const [dbSize, setDbSize] = useState<DbSizeInfo | null>(null)
   const [runningMaintenance, setRunningMaintenance] = useState(false)
 
@@ -73,10 +76,11 @@ export default function SettingsPage() {
 
   const load = useCallback(async () => {
     setLoading(true)
-    const [sRes, rRes, lRes] = await Promise.all([
+    const [sRes, rRes, lRes, pRes] = await Promise.all([
       fetch('/api/admin/settings'),
       fetch('/api/admin/redirects'),
       fetch('/api/admin/me/logs'),
+      fetch('/api/admin/me/profile'),
     ])
     const sData = await sRes.json()
     if (sRes.ok) setSettings(sData.settings)
@@ -84,6 +88,8 @@ export default function SettingsPage() {
     if (rRes.ok) setRedirects(rData.items)
     const lData = await lRes.json()
     if (lRes.ok) setLogs(lData.items)
+    const pData = await pRes.json()
+    if (pRes.ok) setProfile({ name: pData.profile.name ?? '', bio: pData.profile.bio ?? '' })
     loadDbSize()
     setLoading(false)
   }, [loadDbSize])
@@ -138,13 +144,39 @@ export default function SettingsPage() {
     const res = await fetch('/api/admin/me/profile', {
       method: 'PUT',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(profile),
+      body: JSON.stringify({ name: profile.name, bio: profile.bio }),
     })
     const data = await res.json()
     setSavingProfile(false)
+    if (res.ok) toast.success('Profil mis à jour.')
+    else toast.error(data.error)
+  }
+
+  /** Changement de mot de passe (validation côté client + API) */
+  async function changePassword() {
+    if (!pwd.current) {
+      toast.error('Saisissez votre mot de passe actuel.')
+      return
+    }
+    if (pwd.next.length < 8) {
+      toast.error('Le nouveau mot de passe doit contenir au moins 8 caractères.')
+      return
+    }
+    if (pwd.next !== pwd.confirm) {
+      toast.error('La confirmation ne correspond pas au nouveau mot de passe.')
+      return
+    }
+    setChangingPwd(true)
+    const res = await fetch('/api/admin/me/profile', {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ currentPassword: pwd.current, newPassword: pwd.next }),
+    })
+    const data = await res.json()
+    setChangingPwd(false)
     if (res.ok) {
-      toast.success('Profil mis à jour.')
-      setProfile({ name: profile.name, bio: profile.bio })
+      toast.success('Mot de passe changé — utilisez-le à votre prochaine connexion.')
+      setPwd({ current: '', next: '', confirm: '' })
     } else toast.error(data.error)
   }
 
@@ -472,20 +504,15 @@ export default function SettingsPage() {
         </TabsContent>
 
         {/* Profil */}
-        <TabsContent value="profil" className="mt-4">
+        <TabsContent value="profil" className="mt-4 space-y-4">
           <div className="rounded-lg border border-border bg-card p-5">
+            <p className="mb-4 text-sm font-semibold">Profil public</p>
             <div className="grid gap-4 sm:grid-cols-2">
               <Field label="Nom affiché">
                 <input value={profile.name ?? ''} onChange={(e) => setProfile({ ...profile, name: e.target.value })} className={inputCls} placeholder={settings.site_name} />
               </Field>
               <Field label="Bio courte">
                 <input value={profile.bio ?? ''} onChange={(e) => setProfile({ ...profile, bio: e.target.value })} className={inputCls} />
-              </Field>
-              <Field label="Mot de passe actuel (pour changer de mot de passe)">
-                <input type="password" value={profile.currentPassword ?? ''} onChange={(e) => setProfile({ ...profile, currentPassword: e.target.value })} className={inputCls} />
-              </Field>
-              <Field label="Nouveau mot de passe (8 caractères min.)">
-                <input type="password" value={profile.newPassword ?? ''} onChange={(e) => setProfile({ ...profile, newPassword: e.target.value })} className={inputCls} />
               </Field>
             </div>
             <div className="mt-4">
@@ -496,6 +523,70 @@ export default function SettingsPage() {
                 style={{ background: 'var(--brand)', color: 'var(--brand-foreground)' }}
               >
                 {savingProfile ? <Loader2 className="h-4 w-4 animate-spin" /> : <Save className="h-4 w-4" />} Mettre à jour le profil
+              </button>
+            </div>
+          </div>
+
+          {/* Changement de mot de passe autonome */}
+          <div className="rounded-lg border border-border bg-card p-5">
+            <div className="flex items-center justify-between">
+              <p className="flex items-center gap-2 text-sm font-semibold">
+                <KeyRound className="h-4 w-4 text-brand" /> Changer le mot de passe
+              </p>
+              <button
+                type="button"
+                onClick={() => setShowPwd(!showPwd)}
+                className="inline-flex items-center gap-1.5 rounded-md px-2 py-1 text-[12px] text-muted-foreground transition-colors hover:text-foreground"
+                aria-pressed={showPwd}
+              >
+                {showPwd ? <EyeOff className="h-3.5 w-3.5" /> : <Eye className="h-3.5 w-3.5" />}
+                {showPwd ? 'Masquer' : 'Afficher'}
+              </button>
+            </div>
+            <div className="mt-3 grid gap-4 sm:grid-cols-2">
+              <Field label="Mot de passe actuel">
+                <input
+                  type={showPwd ? 'text' : 'password'}
+                  value={pwd.current}
+                  onChange={(e) => setPwd({ ...pwd, current: e.target.value })}
+                  autoComplete="current-password"
+                  className={inputCls}
+                />
+              </Field>
+              <div className="grid gap-4">
+                <Field label="Nouveau mot de passe (8 caractères min.)">
+                  <input
+                    type={showPwd ? 'text' : 'password'}
+                    value={pwd.next}
+                    onChange={(e) => setPwd({ ...pwd, next: e.target.value })}
+                    autoComplete="new-password"
+                    className={inputCls}
+                  />
+                </Field>
+                <Field label="Confirmer le nouveau mot de passe">
+                  <input
+                    type={showPwd ? 'text' : 'password'}
+                    value={pwd.confirm}
+                    onChange={(e) => setPwd({ ...pwd, confirm: e.target.value })}
+                    autoComplete="new-password"
+                    className={inputCls}
+                  />
+                </Field>
+              </div>
+            </div>
+            <p className="mt-3 text-[12px] text-muted-foreground">
+              Votre session reste active après le changement ; utilisez le nouveau mot de passe à votre prochaine connexion.
+              Choisissez-en un fort : 12 caractères ou plus, mélangeant lettres, chiffres et symboles.
+            </p>
+            <div className="mt-4">
+              <button
+                onClick={changePassword}
+                disabled={changingPwd || !pwd.current || !pwd.next || !pwd.confirm}
+                className="inline-flex h-9 items-center gap-2 rounded-md px-4 text-sm font-semibold transition-opacity hover:opacity-90 disabled:opacity-60"
+                style={{ background: 'var(--brand)', color: 'var(--brand-foreground)' }}
+              >
+                {changingPwd ? <Loader2 className="h-4 w-4 animate-spin" /> : <KeyRound className="h-4 w-4" />}
+                Changer le mot de passe
               </button>
             </div>
           </div>

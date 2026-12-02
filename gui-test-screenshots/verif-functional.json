@@ -62,7 +62,7 @@
   {
     "id": "4.2 rendu public des marques",
     "ok": true,
-    "detail": "{\"strong\":1,\"em\":1,\"u\":1,\"s\":1,\"mark\":1,\"link\":1,\"figures\":8,\"youtube\":0}"
+    "detail": "{\"strong\":1,\"em\":1,\"u\":1,\"s\":1,\"mark\":1,\"link\":1,\"figures\":8,\"youtube\":1}"
   },
   {
     "id": "4.3 deux images dans l’article",
@@ -71,7 +71,7 @@
   },
   {
     "id": "4.4 vidéo intégrée",
-    "ok": false,
+    "ok": true,
     "detail": ""
   },
   {
