@@ -36,7 +36,7 @@ async function main() {
 
   // ---------- 1. GUI : login → Paramètres → Profil ----------
   await page.goto(`${BASE}/login`, { waitUntil: 'load', timeout: 90000 })
-  await page.fill('input[type="email"]', 'claire@lavigie.fr')
+  await page.fill('input[type="email"]', 'admin@guineeplus.info')
   await page.fill('input[type="password"]', OLD_PWD)
   await page.click('button[type="submit"]')
   await page.waitForURL('**/dashboard**', { timeout: 60000 })
@@ -71,26 +71,26 @@ async function main() {
   check('2.1 session courante restée valide après changement', me.ok())
 
   // ---------- 3. Ancien refusé / nouveau accepté ----------
-  const oldTry = await loginViaApi(await browser.newContext(), 'claire@lavigie.fr', OLD_PWD)
+  const oldTry = await loginViaApi(await browser.newContext(), 'admin@guineeplus.info', OLD_PWD)
   check('3.1 ancien mot de passe refusé', oldTry.status() === 401, `HTTP ${oldTry.status()}`)
 
-  const newTry = await loginViaApi(await browser.newContext(), 'claire@lavigie.fr', NEW_PWD)
+  const newTry = await loginViaApi(await browser.newContext(), 'admin@guineeplus.info', NEW_PWD)
   check('3.2 nouveau mot de passe accepté', newTry.status() === 200, `HTTP ${newTry.status()}`)
 
   // ---------- 4. Restauration admin2026 ----------
   const restoreCtx = await browser.newContext()
-  await loginViaApi(restoreCtx, 'claire@lavigie.fr', NEW_PWD)
+  await loginViaApi(restoreCtx, 'admin@guineeplus.info', NEW_PWD)
   const res = await restoreCtx.request.put(`${BASE}/api/admin/me/profile`, {
     data: { currentPassword: NEW_PWD, newPassword: OLD_PWD },
   })
   check('4.1 mot de passe restauré à admin2026', res.ok(), `HTTP ${res.status()}`)
   await restoreCtx.close()
-  const finalTry = await loginViaApi(await browser.newContext(), 'claire@lavigie.fr', OLD_PWD)
+  const finalTry = await loginViaApi(await browser.newContext(), 'admin@guineeplus.info', OLD_PWD)
   check('4.2 connexion admin2026 fonctionnelle', finalTry.status() === 200, `HTTP ${finalTry.status()}`)
 
   // ---------- 5. Journal d'activité ----------
   const logsCtx = await browser.newContext()
-  await loginViaApi(logsCtx, 'claire@lavigie.fr', OLD_PWD)
+  await loginViaApi(logsCtx, 'admin@guineeplus.info', OLD_PWD)
   const logs = await logsCtx.request.get(`${BASE}/api/admin/me/logs`).then((r) => r.json())
   const hasPwdLog = (logs.items || []).some((l) => l.action === 'PASSWORD_CHANGE')
   check('5.1 journal contient PASSWORD_CHANGE', hasPwdLog)

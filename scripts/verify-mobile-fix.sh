@@ -12,7 +12,7 @@ agent-browser set viewport 390 844 >/dev/null
 agent-browser open http://localhost:3000/login >/dev/null
 agent-browser wait --load networkidle >/dev/null 2>&1 || true
 agent-browser wait 1200 >/dev/null
-agent-browser eval "(()=>{const setter=Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype,'value').set;const e=document.querySelector('input[type=email]');const p=document.querySelector('input[type=password]');setter.call(e,'claire@lavigie.fr');e.dispatchEvent(new Event('input',{bubbles:true}));setter.call(p,'admin2026');p.dispatchEvent(new Event('input',{bubbles:true}));document.querySelector('button[type=submit]').click();return 'ok'})()" >/dev/null
+agent-browser eval "(()=>{const setter=Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype,'value').set;const e=document.querySelector('input[type=email]');const p=document.querySelector('input[type=password]');setter.call(e,'admin@guineeplus.info');e.dispatchEvent(new Event('input',{bubbles:true}));setter.call(p,'admin2026');p.dispatchEvent(new Event('input',{bubbles:true}));document.querySelector('button[type=submit]').click();return 'ok'})()" >/dev/null
 agent-browser wait --url "**/dashboard" >/dev/null 2>&1 || true
 agent-browser wait 2000 >/dev/null
 

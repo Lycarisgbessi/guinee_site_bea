@@ -38,7 +38,7 @@ async function main() {
 
   // ---------- 1. ACCÈS ADMIN ----------
   await page.goto(`${BASE}/login`, { waitUntil: 'load', timeout: 90000 })
-  await page.fill('input[type="email"]', 'claire@lavigie.fr')
+  await page.fill('input[type="email"]', 'admin@guineeplus.info')
   await page.fill('input[type="password"]', 'admin2026')
   await page.click('button[type="submit"]')
   try {

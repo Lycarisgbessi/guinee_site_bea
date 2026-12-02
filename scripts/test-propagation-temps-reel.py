@@ -15,7 +15,7 @@ import http.cookiejar
 import datetime
 
 BASE = 'http://localhost:3000'
-EMAIL, PASSWORD = 'claire@lavigie.fr', 'admin2026'
+EMAIL, PASSWORD = 'admin@guineeplus.info', 'admin2026'
 MARK = str(int(time.time()))  # marqueur unique pour ce run
 
 jar = http.cookiejar.CookieJar()

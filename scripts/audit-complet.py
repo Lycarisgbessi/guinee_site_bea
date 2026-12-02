@@ -103,9 +103,9 @@ for path, label in [("/api/admin/articles", "API admin articles"), ("/api/admin/
     record("B. Sécurité", f"Bloqué sans auth : {label}", ok, f"{s}")
 
 # ============ C. SESSION ADMIN ============
-print("▶ C. Session administrateur (claire@lavigie.fr)")
+print("▶ C. Session administrateur (admin@guineeplus.info)")
 jar = http.cookiejar.CookieJar()
-s, h, c, ms = fetch("/api/auth/login", method="POST", data={"email": "claire@lavigie.fr", "password": "admin2026"}, jar=jar)
+s, h, c, ms = fetch("/api/auth/login", method="POST", data={"email": "admin@guineeplus.info", "password": "admin2026"}, jar=jar)
 cookie_hdr = hdr(h, "Set-Cookie")
 cookie_ok = s == 200 and "vigie_session" in cookie_hdr
 httponly = "HttpOnly" in cookie_hdr

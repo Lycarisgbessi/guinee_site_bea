@@ -69,7 +69,7 @@ agent-browser wait 1500 >/dev/null
 agent-browser screenshot $OUT/08-login.png >/dev/null
 
 # ---------- Connexion dashboard ----------
-agent-browser find label "Email" fill "claire@lavigie.fr" >/dev/null 2>&1 || agent-browser eval "(()=>{const i=document.querySelector('input[type=email]');if(i){i.value='';return 'no-label'}})()" >/dev/null
+agent-browser find label "Email" fill "admin@guineeplus.info" >/dev/null 2>&1 || agent-browser eval "(()=>{const i=document.querySelector('input[type=email]');if(i){i.value='';return 'no-label'}})()" >/dev/null
 agent-browser snapshot -i -c 2>/dev/null | head -20
 
 echo "SNAPSHOT-LOGIN-DONE"

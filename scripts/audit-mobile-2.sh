@@ -14,7 +14,7 @@ agent-browser set viewport 390 844 >/dev/null
 agent-browser open http://localhost:3000/login >/dev/null
 agent-browser wait --load networkidle >/dev/null 2>&1 || true
 agent-browser wait 1200 >/dev/null
-agent-browser eval "(()=>{const e=document.querySelector('input[type=email]');const p=document.querySelector('input[type=password]');const s=document.querySelector('button[type=submit]');const se=(el)=>{const st={get(el){return Object.getOwnPropertyDescriptor(el.__proto__,'value').get}};return st};const setter=Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype,'value').set;setter.call(e,'claire@lavigie.fr');e.dispatchEvent(new Event('input',{bubbles:true}));setter.call(p,'admin2026');p.dispatchEvent(new Event('input',{bubbles:true}));return 'filled'})()" >/dev/null
+agent-browser eval "(()=>{const e=document.querySelector('input[type=email]');const p=document.querySelector('input[type=password]');const s=document.querySelector('button[type=submit]');const se=(el)=>{const st={get(el){return Object.getOwnPropertyDescriptor(el.__proto__,'value').get}};return st};const setter=Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype,'value').set;setter.call(e,'admin@guineeplus.info');e.dispatchEvent(new Event('input',{bubbles:true}));setter.call(p,'admin2026');p.dispatchEvent(new Event('input',{bubbles:true}));return 'filled'})()" >/dev/null
 agent-browser find text "Se connecter" click >/dev/null 2>&1 || agent-browser eval "document.querySelector('button[type=submit]').click()" >/dev/null
 agent-browser wait --url "**/dashboard" >/dev/null 2>&1 || true
 agent-browser wait 3000 >/dev/null

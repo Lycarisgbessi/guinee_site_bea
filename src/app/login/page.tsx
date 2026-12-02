@@ -56,7 +56,7 @@ function LoginForm() {
           required
           value={email}
           onChange={(e) => setEmail(e.target.value)}
-          placeholder="claire@lavigie.fr"
+          placeholder="admin@guineeplus.info"
           aria-label="Adresse email"
           className={inputCls}
         />
@@ -101,12 +101,6 @@ export default function LoginPage() {
           <Suspense fallback={<div className="h-11 animate-pulse rounded-md bg-secondary" />}>
             <LoginForm />
           </Suspense>
-        </div>
-
-        <div className="mt-5 rounded-lg border border-dashed border-border bg-background/60 p-4 text-center text-xs leading-relaxed text-muted-foreground">
-          <strong className="text-foreground/80">Compte de démonstration</strong>
-          <br />
-          claire@lavigie.fr — admin2026
         </div>
 
         <p className="mt-4 text-center text-[11px] leading-relaxed text-muted-foreground/80">

@@ -40,7 +40,7 @@ def store_cookie(headers):
 
 # ---------- 1. Login ----------
 print('== 1. Connexion ==')
-body = json.dumps({'email': 'claire@lavigie.fr', 'password': 'admin2026'}).encode()
+body = json.dumps({'email': 'admin@guineeplus.info', 'password': 'admin2026'}).encode()
 s, h, _ = req('/api/auth/login', 'POST', body, {'Content-Type': 'application/json'})
 store_cookie(h)
 print(f'  login: {s} (session={"vigie_session" in COOKIE})')

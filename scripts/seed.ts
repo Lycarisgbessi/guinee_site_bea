@@ -33,7 +33,7 @@ async function main() {
   const admin = await db.user.create({
     data: {
       name: 'Claire Vasseur',
-      email: 'claire@lavigie.fr',
+      email: 'admin@guineeplus.info',
       password: await bcrypt.hash('admin2026', 10),
       role: 'ADMIN',
       bio: 'Journaliste indépendante, spécialiste des questions sociales et environnementales. Fondatrice de La Vigie.',
@@ -278,7 +278,7 @@ async function main() {
     ],
   })
 
-  console.log('✅ Seed terminé. Admin : claire@lavigie.fr / admin2026')
+  console.log('✅ Seed terminé. Admin : admin@guineeplus.info / admin2026')
 }
 
 main()

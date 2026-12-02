@@ -106,7 +106,7 @@ taille réelle (`pg_database_size`), le % du quota Neon et passe en alerte rouge
 
 - Connexion dashboard (données migrées de l'ancienne base) : voir avec la rédaction.
   À changer après la première connexion (Paramètres → Profil).
-- En base seedée : `claire@lavigie.fr` / `admin2026`.
+- En base seedée : `admin@guineeplus.info` / `admin2026`.
 
 ## 7. Dépannage rapide
 

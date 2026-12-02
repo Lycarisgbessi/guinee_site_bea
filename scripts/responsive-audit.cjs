@@ -123,7 +123,7 @@ async function run() {
     }
     try {
       await page.goto(`${BASE}/login`, { waitUntil: 'load', timeout: 90000 })
-      await page.fill('input[type="email"], input[name="email"]', 'claire@lavigie.fr')
+      await page.fill('input[type="email"], input[name="email"]', 'admin@guineeplus.info')
       await page.fill('input[type="password"], input[name="password"]', 'admin2026')
       await page.click('button[type="submit"]')
       await page.waitForURL('**/dashboard**', { timeout: 60000 })
