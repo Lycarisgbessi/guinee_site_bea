@@ -1,21 +1,23 @@
 # N'est PAS déployé sur Vercel — allège l'upload (42 Mo → ~12 Mo)
 # Le build n'a besoin que de : src, public, prisma, package*.json, configs.
 # (ne JAMAIS mettre *.png ici : public/brand contient logos + favicon)
-.zshots
-.zscripts
-gui-test-screenshots
-download
-upload
-db
-examples
-tests
-mini-services
-skills
-scripts
-Caddyfile
+# ATTENTION : ancres « / » obligatoires — un motif non ancré comme
+# « upload » excluait aussi src/app/api/admin/media/upload (405 en prod !)
+/.zshots
+/.zscripts
+/gui-test-screenshots
+/download
+/upload
+/db
+/examples
+/tests
+/mini-services
+/skills
+/scripts
+/Caddyfile
 *.log
 *.db
 *.pid
-worklog.md
-CLAUDE.md
-AGENTS.md
+/worklog.md
+/CLAUDE.md
+/AGENTS.md

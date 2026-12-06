@@ -1,6 +1,7 @@
 import crypto from 'crypto'
 import { mkdir, writeFile } from 'fs/promises'
 import path from 'path'
+import { db } from '@/lib/db'
 
 /**
  * COUCHE STOCKAGE MÉDIA
@@ -49,7 +50,7 @@ export interface StoredMedia {
   size: number
   width: number | null
   height: number | null
-  storage: 'cloudinary' | 'local'
+  storage: 'cloudinary' | 'local' | 'database'
 }
 
 export interface CloudinaryUploadResult {
@@ -110,7 +111,11 @@ async function writeToLocalDisk(
 }
 
 /**
- * Sauvegarde un média optimisé : Cloudinary si configuré, disque local sinon.
+ * Sauvegarde un média optimisé, selon l'environnement :
+ *  1. Cloudinary si configuré (production recommandée : CDN + ~25 Go) ;
+ *  2. en production SANS Cloudinary : la base Neon (le disque serverless
+ *     est en lecture seule) — le fichier est servi par /api/media/[id] ;
+ *  3. en dev local : le disque (public/uploads), comme avant.
  * @param ext extension SANS point (ex. 'webp', 'mp4')
  */
 export async function saveMedia(
@@ -134,6 +139,21 @@ export async function saveMedia(
       storage: 'cloudinary',
     }
   }
+
+  // Production serverless : disque non écrivable → stockage en base
+  if (process.env.NODE_ENV === 'production' && !process.env.MEDIA_ALLOW_LOCAL_DISK) {
+    const blob = await db.mediaBlob.create({
+      data: { mime: mimeFromExt(opts.ext), data: buffer },
+    })
+    return {
+      url: `/api/media/${blob.id}`,
+      size: buffer.length,
+      width: opts.width ?? null,
+      height: opts.height ?? null,
+      storage: 'database',
+    }
+  }
+
   const local = await writeToLocalDisk(buffer, opts.ext)
   return {
     url: local.url,
@@ -142,4 +162,16 @@ export async function saveMedia(
     height: opts.height ?? null,
     storage: 'local',
   }
+}
+
+const MIME_BY_EXT: Record<string, string> = {
+  webp: 'image/webp', jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png',
+  gif: 'image/gif', avif: 'image/avif', svg: 'image/svg+xml',
+  mp4: 'video/mp4', webm: 'video/webm', mov: 'video/quicktime',
+  mp3: 'audio/mpeg', m4a: 'audio/mp4', wav: 'audio/wav', ogg: 'audio/ogg',
+  pdf: 'application/pdf',
+}
+
+export function mimeFromExt(ext: string): string {
+  return MIME_BY_EXT[ext.toLowerCase()] || 'application/octet-stream'
 }

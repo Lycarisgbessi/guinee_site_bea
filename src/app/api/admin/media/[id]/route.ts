@@ -38,6 +38,11 @@ export async function DELETE(_req: Request, { params }: Props) {
   if (!existing) return NextResponse.json({ error: 'Média introuvable' }, { status: 404 })
 
   await db.media.delete({ where: { id } })
+  // Média stocké en base (repli sans Cloudinary) : supprimer aussi son blob
+  if (existing.url.startsWith('/api/media/')) {
+    const blobId = existing.url.split('/').pop() as string
+    await db.mediaBlob.delete({ where: { id: blobId } }).catch(() => {})
+  }
   await logActivity('MEDIA_DELETE', existing.filename)
   return NextResponse.json({ ok: true })
 }

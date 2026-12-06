@@ -135,6 +135,18 @@ model Media {
   updatedAt   DateTime @updatedAt
 }
 
+// ---------- Contenu binaire des médias (repli sans Cloudinary) ----------
+// Sur Vercel le disque est en lecture seule : sans stockage externe
+// configuré, les fichiers importés sont conservés dans la base et servis
+// par /api/media/[blobId] (cache immutable). Le Media porte l'URL
+// /api/media/<blobId> ; la suppression du média supprime son blob.
+model MediaBlob {
+  id        String   @id @default(cuid())
+  mime      String
+  data      Bytes
+  createdAt DateTime @default(now())
+}
+
 // ---------- Pages statiques éditables ----------
 model Page {
   id             String   @id @default(cuid())
