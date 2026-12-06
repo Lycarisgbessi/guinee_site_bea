@@ -156,15 +156,19 @@ export function DashboardShell({
             >
               {mounted && theme === 'dark' ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
             </button>
-            <div className="hidden items-center gap-2.5 sm:flex">
-              <div className="text-right">
+            <Link
+              href="/dashboard/parametres?tab=profil"
+              title="Modifier mon profil ou mon mot de passe"
+              className="hidden items-center gap-2.5 rounded-full py-1 pl-3 pr-1 transition-colors hover:bg-secondary sm:flex"
+            >
+              <span className="text-right">
                 <p className="text-[13px] font-semibold leading-none">{userName}</p>
                 <p className="mt-0.5 text-[10.5px] uppercase tracking-wide text-muted-foreground">{userRole}</p>
-              </div>
+              </span>
               <span className="flex h-9 w-9 items-center justify-center rounded-full font-display text-sm font-bold" style={{ background: 'var(--brand)', color: 'var(--brand-foreground)' }}>
                 {userName.split(' ').map((n) => n[0]).join('').slice(0, 2)}
               </span>
-            </div>
+            </Link>
             <button
               onClick={logout}
               aria-label="Se déconnecter"

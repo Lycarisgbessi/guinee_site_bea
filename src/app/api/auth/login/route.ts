@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server'
+import { db } from '@/lib/db'
 import { login } from '@/lib/auth'
 import { rateLimit } from '@/lib/shared'
 import { logActivity } from '@/lib/activity'
@@ -15,9 +16,16 @@ export async function POST(req: Request) {
     const password = typeof body?.password === 'string' ? body.password : ''
     if (!email || !password) return NextResponse.json({ error: 'Email et mot de passe requis.' }, { status: 400 })
 
+    // Compte réellement suspendu : message distinct (les mauvais identifiants
+    // gardent un message unique, sans révéler si l'email existe).
+    const existing = await db.user.findUnique({ where: { email: email.toLowerCase().trim() }, select: { status: true } })
+    if (existing && existing.status !== 'ACTIF') {
+      return NextResponse.json({ error: 'Ce compte a été désactivé. Contactez l’administrateur du site.' }, { status: 403 })
+    }
+
     const session = await login(email, password)
     if (!session) {
-      return NextResponse.json({ error: 'Identifiants incorrects ou compte désactivé.' }, { status: 401 })
+      return NextResponse.json({ error: 'Email ou mot de passe incorrect.' }, { status: 401 })
     }
     await logActivity('LOGIN', session.email, 'Connexion au tableau de bord')
     return NextResponse.json({ ok: true, user: session })

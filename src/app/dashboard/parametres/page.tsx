@@ -46,6 +46,13 @@ export default function SettingsPage() {
   const [changingPwd, setChangingPwd] = useState(false)
   const [dbSize, setDbSize] = useState<DbSizeInfo | null>(null)
   const [runningMaintenance, setRunningMaintenance] = useState(false)
+  // Onglet actif — pré-sélectionnable via l'URL (?tab=profil) pour les raccourcis du shell
+  const [tab, setTab] = useState('identite')
+
+  useEffect(() => {
+    const wanted = new URLSearchParams(window.location.search).get('tab')
+    if (wanted) setTab(wanted)
+  }, [])
 
   const fmtBytes = (n: number) => {
     if (n >= 1024 * 1024 * 1024) return `${(n / 1024 / 1024 / 1024).toFixed(2)} Go`
@@ -204,7 +211,7 @@ export default function SettingsPage() {
         <p className="mt-1 text-sm text-muted-foreground">Identité du site, SEO, apparence, maintenance et journal d’activité.</p>
       </div>
 
-      <Tabs defaultValue="identite">
+      <Tabs value={tab} onValueChange={setTab}>
         <TabsList className="flex-wrap">
           <TabsTrigger value="identite">Identité</TabsTrigger>
           <TabsTrigger value="accueil">Accueil &amp; bandeaux</TabsTrigger>
