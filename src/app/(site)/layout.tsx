@@ -49,6 +49,13 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
         categories={categories}
         today={today}
         logoUrl={settings.site_logo || undefined}
+        social={{
+          facebook: settings.social_facebook || undefined,
+          twitter: settings.social_twitter || undefined,
+          instagram: settings.social_instagram || undefined,
+          linkedin: settings.social_linkedin || undefined,
+          youtube: settings.social_youtube || undefined,
+        }}
       />
       {/* Bannière publicitaire haute — visibilité maximale, toutes les pages */}
       <div className="mx-auto w-full max-w-6xl px-4 pt-4 md:px-6">
@@ -66,6 +73,8 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
           newsletterText: settings.footer_newsletter_text,
           copyright: settings.footer_copyright,
           logoUrl: settings.site_logo || undefined,
+          contactEmail: settings.contact_email || undefined,
+          contactPhone: settings.contact_phone || undefined,
           social: {
             facebook: settings.social_facebook || undefined,
             twitter: settings.social_twitter || undefined,

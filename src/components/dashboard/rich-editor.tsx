@@ -60,6 +60,70 @@ async function uploadAndInsert(editor: Editor, files: File[]) {
 const btnCls =
   'inline-flex h-8 w-8 items-center justify-center rounded-md text-foreground/70 transition-colors hover:bg-secondary hover:text-foreground data-[active=true]:bg-[color:var(--brand)]/10 data-[active=true]:text-[color:var(--brand)]'
 
+/**
+ * Bouton d'outil. `onMouseDown` preventDefault est INDISPENSABLE : sans lui,
+ * l'appui sur le bouton vole le focus à l'éditeur (la sélection s'effondre,
+ * le clavier virtuel se referme sur mobile) et la commande s'applique au
+ * mauvais endroit — c'est la cause des titres/listes/citations/séparateurs
+ * « qui ne marchent pas » signalés depuis le téléphone.
+ */
+function ToolBtn({
+  label,
+  active,
+  onClick,
+  children,
+}: {
+  label: string
+  active?: boolean
+  onClick: () => void
+  children: React.ReactNode
+}) {
+  return (
+    <button
+      type="button"
+      aria-label={label}
+      title={label}
+      className={btnCls}
+      data-active={active}
+      onMouseDown={(e) => e.preventDefault()}
+      onClick={onClick}
+    >
+      {children}
+    </button>
+  )
+}
+
+/** Nettoie le HTML collé (Word, WhatsApp, pages web) : divs→paragraphes,
+ * spans/attributs de mise en forme supprimés — évite le texte « saccadé ». */
+function cleanPastedHtml(html: string): string {
+  return html
+    .replace(/<!--[\s\S]*?-->/g, '')
+    .replace(/<div(?:\s[^>]*)?>/gi, '<p>')
+    .replace(/<\/div>/gi, '</p>')
+    .replace(/<\/?(span|font)[^>]*>/gi, '')
+    .replace(/\s(?:class|style|dir|lang|face|size)\s*=\s*"[^"]*"/gi, '')
+    .replace(/<p>\s*<\/p>/gi, '')
+}
+
+/** Texte brut collé : un retour à la ligne simple devient un espace (un
+ * paragraphe = une ligne vide) — fini les phrases coupées en pleine phrase. */
+function cleanPastedText(text: string): string {
+  const paragraphs: string[] = []
+  let current: string[] = []
+  for (const line of text.replace(/\r/g, '').split('\n')) {
+    if (line.trim() === '') {
+      if (current.length) {
+        paragraphs.push(current.join(' ').replace(/\s+/g, ' ').trim())
+        current = []
+      }
+    } else {
+      current.push(line.trim())
+    }
+  }
+  if (current.length) paragraphs.push(current.join(' ').replace(/\s+/g, ' ').trim())
+  return paragraphs.join('\n\n')
+}
+
 /** Éditeur WYSIWYG headless (Tiptap) — blocs texte, images, citations, vidéos (§6.4) */
 export function RichEditor({ value, onChange }: RichEditorProps) {
   const [linkOpen, setLinkOpen] = useState(false)
@@ -84,6 +148,8 @@ export function RichEditor({ value, onChange }: RichEditorProps) {
     content: value ?? { type: 'doc', content: [] },
     editorProps: {
       attributes: { class: 'prose-features min-h-[420px] px-4 py-3 focus:outline-none' },
+      transformPastedHTML: cleanPastedHtml,
+      transformPastedText: cleanPastedText,
       // Collage direct d'image (Ctrl+V) → import auto + insertion
       handlePaste: (_view, event) => {
         const files = Array.from(event.clipboardData?.files ?? [])
@@ -130,79 +196,47 @@ export function RichEditor({ value, onChange }: RichEditorProps) {
 
   return (
     <div className="overflow-hidden rounded-lg border border-input bg-background">
-      {/* Barre d’outils */}
+      {/* Barre d’outils — ToolBtn empêche la perte de focus au clic */}
       <div className="flex flex-wrap items-center gap-0.5 border-b border-input bg-secondary/40 px-2 py-1.5">
-        <button
-          type="button" aria-label="Gras" className={btnCls} data-active={editor.isActive('bold')}
-          onClick={() => editor.chain().focus().toggleBold().run()}
-        >
+        <ToolBtn label="Gras" active={editor.isActive('bold')} onClick={() => editor.chain().focus().toggleBold().run()}>
           <Bold className="h-4 w-4" />
-        </button>
-        <button
-          type="button" aria-label="Italique" className={btnCls} data-active={editor.isActive('italic')}
-          onClick={() => editor.chain().focus().toggleItalic().run()}
-        >
+        </ToolBtn>
+        <ToolBtn label="Italique" active={editor.isActive('italic')} onClick={() => editor.chain().focus().toggleItalic().run()}>
           <Italic className="h-4 w-4" />
-        </button>
-        <button
-          type="button" aria-label="Souligné" className={btnCls} data-active={editor.isActive('underline')}
-          onClick={() => editor.chain().focus().toggleUnderline().run()}
-        >
+        </ToolBtn>
+        <ToolBtn label="Souligné" active={editor.isActive('underline')} onClick={() => editor.chain().focus().toggleUnderline().run()}>
           <Underline className="h-4 w-4" />
-        </button>
-        <button
-          type="button" aria-label="Barré" className={btnCls} data-active={editor.isActive('strike')}
-          onClick={() => editor.chain().focus().toggleStrike().run()}
-        >
+        </ToolBtn>
+        <ToolBtn label="Barré" active={editor.isActive('strike')} onClick={() => editor.chain().focus().toggleStrike().run()}>
           <Strikethrough className="h-4 w-4" />
-        </button>
-        <button
-          type="button" aria-label="Surligné" className={btnCls} data-active={editor.isActive('highlight')}
-          onClick={() => editor.chain().focus().toggleHighlight().run()}
-        >
+        </ToolBtn>
+        <ToolBtn label="Surligné" active={editor.isActive('highlight')} onClick={() => editor.chain().focus().toggleHighlight().run()}>
           <Highlighter className="h-4 w-4" />
-        </button>
+        </ToolBtn>
         <span className="mx-1 h-5 w-px bg-border" />
-        <button
-          type="button" aria-label="Intertitre 2" className={btnCls} data-active={editor.isActive('heading', { level: 2 })}
-          onClick={() => editor.chain().focus().toggleHeading({ level: 2 }).run()}
-        >
+        <ToolBtn label="Intertitre 2" active={editor.isActive('heading', { level: 2 })} onClick={() => editor.chain().focus().toggleHeading({ level: 2 }).run()}>
           <Heading2 className="h-4 w-4" />
-        </button>
-        <button
-          type="button" aria-label="Intertitre 3" className={btnCls} data-active={editor.isActive('heading', { level: 3 })}
-          onClick={() => editor.chain().focus().toggleHeading({ level: 3 }).run()}
-        >
+        </ToolBtn>
+        <ToolBtn label="Intertitre 3" active={editor.isActive('heading', { level: 3 })} onClick={() => editor.chain().focus().toggleHeading({ level: 3 }).run()}>
           <Heading3 className="h-4 w-4" />
-        </button>
+        </ToolBtn>
         <span className="mx-1 h-5 w-px bg-border" />
-        <button
-          type="button" aria-label="Liste à puces" className={btnCls} data-active={editor.isActive('bulletList')}
-          onClick={() => editor.chain().focus().toggleBulletList().run()}
-        >
+        <ToolBtn label="Liste à puces" active={editor.isActive('bulletList')} onClick={() => editor.chain().focus().toggleBulletList().run()}>
           <List className="h-4 w-4" />
-        </button>
-        <button
-          type="button" aria-label="Liste numérotée" className={btnCls} data-active={editor.isActive('orderedList')}
-          onClick={() => editor.chain().focus().toggleOrderedList().run()}
-        >
+        </ToolBtn>
+        <ToolBtn label="Liste numérotée" active={editor.isActive('orderedList')} onClick={() => editor.chain().focus().toggleOrderedList().run()}>
           <ListOrdered className="h-4 w-4" />
-        </button>
-        <button
-          type="button" aria-label="Citation" className={btnCls} data-active={editor.isActive('blockquote')}
-          onClick={() => editor.chain().focus().toggleBlockquote().run()}
-        >
+        </ToolBtn>
+        <ToolBtn label="Citation" active={editor.isActive('blockquote')} onClick={() => editor.chain().focus().toggleBlockquote().run()}>
           <Quote className="h-4 w-4" />
-        </button>
-        <button
-          type="button" aria-label="Séparateur" className={btnCls}
-          onClick={() => editor.chain().focus().setHorizontalRule().run()}
-        >
+        </ToolBtn>
+        <ToolBtn label="Séparateur" onClick={() => editor.chain().focus().setHorizontalRule().run()}>
           <Minus className="h-4 w-4" />
-        </button>
+        </ToolBtn>
         <span className="mx-1 h-5 w-px bg-border" />
-        <button
-          type="button" aria-label="Lien" className={btnCls} data-active={editor.isActive('link')}
+        <ToolBtn
+          label="Lien"
+          active={editor.isActive('link')}
           onClick={() => {
             const existing = editor.getAttributes('link').href as string | undefined
             setLinkUrl(existing ?? '')
@@ -210,20 +244,20 @@ export function RichEditor({ value, onChange }: RichEditorProps) {
           }}
         >
           <Link2 className="h-4 w-4" />
-        </button>
-        <button type="button" aria-label="Image depuis la médiathèque" className={btnCls} onClick={() => setMediaOpen(true)}>
+        </ToolBtn>
+        <ToolBtn label="Image depuis la médiathèque" onClick={() => setMediaOpen(true)}>
           <ImagePlus className="h-4 w-4" />
-        </button>
-        <button type="button" aria-label="Vidéo YouTube" className={btnCls} onClick={() => setYtOpen(true)}>
+        </ToolBtn>
+        <ToolBtn label="Vidéo YouTube" onClick={() => setYtOpen(true)}>
           <YoutubeIcon className="h-4 w-4" />
-        </button>
+        </ToolBtn>
         <span className="mx-1 h-5 w-px bg-border" />
-        <button type="button" aria-label="Annuler" className={btnCls} onClick={() => editor.chain().focus().undo().run()}>
+        <ToolBtn label="Annuler" onClick={() => editor.chain().focus().undo().run()}>
           <Undo2 className="h-4 w-4" />
-        </button>
-        <button type="button" aria-label="Rétablir" className={btnCls} onClick={() => editor.chain().focus().redo().run()}>
+        </ToolBtn>
+        <ToolBtn label="Rétablir" onClick={() => editor.chain().focus().redo().run()}>
           <Redo2 className="h-4 w-4" />
-        </button>
+        </ToolBtn>
       </div>
 
       <EditorContent editor={editor} />

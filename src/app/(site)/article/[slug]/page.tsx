@@ -127,7 +127,14 @@ export default async function ArticlePage({ params }: Props) {
             )}
           </div>
 
-          <h1 className={`mt-4 font-display font-bold leading-[1.08] tracking-tight ${isLong ? 'text-4xl md:text-[54px]' : 'text-3xl md:text-5xl'}`}>
+          {/* Surtitre */}
+          {article.kicker && (
+            <p className="eyebrow text-[13px] font-bold uppercase tracking-[0.14em]" style={{ color: 'var(--brand)' }}>
+              {article.kicker}
+            </p>
+          )}
+
+          <h1 className={`mt-3 font-display font-bold leading-[1.08] tracking-tight ${isLong ? 'text-4xl md:text-[54px]' : 'text-3xl md:text-5xl'}`}>
             {article.title}
           </h1>
           {article.subtitle && (
@@ -136,7 +143,7 @@ export default async function ArticlePage({ params }: Props) {
             </p>
           )}
           {article.chapo && (
-            <p className="mt-5 border-l-2 pl-5 text-[17px] leading-relaxed text-foreground/85" style={{ borderColor: 'var(--brand)' }}>
+            <p className="mt-5 border-l-2 pl-5 text-[17px] font-bold italic leading-relaxed text-foreground/85" style={{ borderColor: 'var(--brand)' }}>
               {article.chapo}
             </p>
           )}

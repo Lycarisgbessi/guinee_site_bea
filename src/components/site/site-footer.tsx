@@ -1,8 +1,9 @@
 import Link from 'next/link'
-import { Facebook, Instagram, Linkedin, Twitter, Youtube } from 'lucide-react'
+import { Mail, Phone } from 'lucide-react'
 
 import { siteMonogram } from '@/lib/shared'
 import { NewsletterForm } from './newsletter-form'
+import { FacebookIcon, InstagramIcon, LinkedInIcon, SOCIAL_BRAND_COLORS, XIcon, YouTubeIcon } from './social-icons'
 
 export interface FooterData {
   siteName: string
@@ -10,6 +11,8 @@ export interface FooterData {
   newsletterText: string
   copyright: string
   logoUrl?: string
+  contactEmail?: string
+  contactPhone?: string
   social: {
     twitter?: string
     instagram?: string
@@ -24,11 +27,11 @@ export interface FooterData {
 export function SiteFooter({ data }: { data: FooterData }) {
   const monogram = siteMonogram(data.siteName)
   const socials = [
-    { href: data.social.facebook, label: 'Facebook', icon: Facebook },
-    { href: data.social.twitter, label: 'X / Twitter', icon: Twitter },
-    { href: data.social.instagram, label: 'Instagram', icon: Instagram },
-    { href: data.social.linkedin, label: 'LinkedIn', icon: Linkedin },
-    { href: data.social.youtube, label: 'YouTube', icon: Youtube },
+    { href: data.social.facebook, label: 'Facebook', Icon: FacebookIcon },
+    { href: data.social.twitter, label: 'X / Twitter', Icon: XIcon },
+    { href: data.social.instagram, label: 'Instagram', Icon: InstagramIcon },
+    { href: data.social.linkedin, label: 'LinkedIn', Icon: LinkedInIcon },
+    { href: data.social.youtube, label: 'YouTube', Icon: YouTubeIcon },
   ].filter((s) => s.href)
 
   return (
@@ -53,19 +56,57 @@ export function SiteFooter({ data }: { data: FooterData }) {
           </div>
           <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{data.footerText}</p>
           {socials.length > 0 && (
-            <div className="mt-5 flex gap-2">
-              {socials.map(({ href, label, icon: Icon }) => (
+            <div className="mt-5 flex flex-wrap gap-2.5">
+              {socials.map(({ href, label, Icon }) => (
                 <a
                   key={label}
                   href={href}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={label}
-                  className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-border/70 text-foreground/70 transition-all duration-300 hover:-translate-y-1 hover:border-brand hover:bg-brand/5 hover:text-brand"
+                  title={label}
+                  className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-border/70 bg-card text-foreground/80 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:text-white hover:shadow-[0_10px_24px_-10px_var(--social-c)]"
+                  style={{ ['--social-c' as string]: SOCIAL_BRAND_COLORS[label] ?? 'var(--brand)' }}
+                  onMouseEnter={(e) => {
+                    ;(e.currentTarget as HTMLElement).style.background = SOCIAL_BRAND_COLORS[label] ?? 'var(--brand)'
+                    ;(e.currentTarget as HTMLElement).style.borderColor = SOCIAL_BRAND_COLORS[label] ?? 'var(--brand)'
+                  }}
+                  onMouseLeave={(e) => {
+                    ;(e.currentTarget as HTMLElement).style.background = ''
+                    ;(e.currentTarget as HTMLElement).style.borderColor = ''
+                  }}
                 >
-                  <Icon className="h-4 w-4" />
+                  <Icon className="h-5 w-5" />
                 </a>
               ))}
+            </div>
+          )}
+
+          {/* Contact — piloté par Paramètres → Contact (synchronisé partout) */}
+          {(data.contactEmail || data.contactPhone) && (
+            <div className="mt-6 space-y-2 border-t border-border/60 pt-5 text-sm">
+              <h3 className="eyebrow text-muted-foreground">Contact</h3>
+              {data.contactEmail && (
+                <a
+                  href={`mailto:${data.contactEmail}`}
+                  className="flex items-center gap-2 text-foreground/80 transition-colors hover:text-brand"
+                >
+                  <Mail className="h-4 w-4 shrink-0 text-[color:var(--brand)]" aria-hidden="true" />
+                  <span className="truncate">{data.contactEmail}</span>
+                </a>
+              )}
+              {data.contactPhone && (
+                <a
+                  href={`tel:${data.contactPhone.replace(/\s+/g, '')}`}
+                  className="flex items-center gap-2 text-foreground/80 transition-colors hover:text-brand"
+                >
+                  <Phone className="h-4 w-4 shrink-0 text-[color:var(--brand)]" aria-hidden="true" />
+                  {data.contactPhone}
+                </a>
+              )}
+              <Link href="/contact" className="inline-flex items-center gap-1.5 pt-1 text-[13px] font-semibold text-[color:var(--brand)] hover:underline">
+                Proposer un sujet →
+              </Link>
             </div>
           )}
         </div>

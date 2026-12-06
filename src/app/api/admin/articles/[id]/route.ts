@@ -79,6 +79,7 @@ export async function PUT(req: Request, { params }: Props) {
     data: {
       title: body.title ?? existing.title,
       slug: newSlug,
+      kicker: body.kicker !== undefined ? (typeof body.kicker === 'string' && body.kicker.trim() ? body.kicker.trim() : null) : existing.kicker,
       subtitle: body.subtitle !== undefined ? body.subtitle : existing.subtitle,
       chapo: body.chapo !== undefined ? body.chapo : existing.chapo,
       contentJson,

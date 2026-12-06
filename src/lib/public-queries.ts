@@ -95,12 +95,9 @@ export async function getVisibleCategories() {
 
 export async function getFeaturedArticle() {
   await autoPublishScheduled()
-  const featured = await db.article.findFirst({
-    where: { ...publicVisibilityWhere(), featured: true },
-    include: articleCardInclude,
-    orderBy: { publishedAt: 'desc' },
-  })
-  if (featured) return featured
+  // À la une AUTOMATIQUE (fonctionnement éditorial de base) : le dernier
+  // article publié apparaît systématiquement en tête de l'accueil —
+  // aucun réglage nécessaire. Balayage du plus récent au plus ancien.
   return db.article.findFirst({
     where: publicVisibilityWhere(),
     include: articleCardInclude,

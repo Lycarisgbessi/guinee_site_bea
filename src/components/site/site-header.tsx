@@ -33,6 +33,7 @@ import {
 import { siteMonogram } from '@/lib/shared'
 import { ThemeToggle } from './theme-toggle'
 import { CommandPalette } from './command-palette'
+import { FacebookIcon, InstagramIcon, LinkedInIcon, XIcon, YouTubeIcon } from './social-icons'
 
 export interface HeaderCategory {
   name: string
@@ -41,6 +42,14 @@ export interface HeaderCategory {
   description?: string | null
   count?: number
   latest?: { title: string; slug: string; image?: string | null }[]
+}
+
+interface HeaderSocial {
+  facebook?: string
+  twitter?: string
+  instagram?: string
+  linkedin?: string
+  youtube?: string
 }
 
 const EASE = [0.21, 0.47, 0.32, 0.98] as const
@@ -324,12 +333,14 @@ export function SiteHeader({
   categories,
   today,
   logoUrl,
+  social,
 }: {
   siteName: string
   slogan: string
   categories: HeaderCategory[]
   today: string
   logoUrl?: string
+  social?: HeaderSocial
 }) {
   const monogram = siteMonogram(siteName)
   const [open, setOpen] = useState(false)
@@ -379,12 +390,38 @@ export function SiteHeader({
       <div className="tri-bar h-[3px]" aria-hidden="true" />
       {/* Barre supérieure */}
       <div className="hidden border-b border-border/60 bg-secondary/40 md:block">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-1.5 text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 py-1.5 text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
           <span>{today}</span>
           <span className="font-display italic normal-case tracking-normal">{slogan}</span>
-          <Link href="/dashboard" className="transition-colors hover:text-foreground">
-            Espace rédaction
-          </Link>
+          <div className="flex items-center gap-3">
+            {/* Réseaux sociaux — bien visibles en tête de page, aux couleurs de marque */}
+            {social && (
+              <div className="flex items-center gap-1.5 normal-case tracking-normal">
+                {([
+                  ['Facebook', social.facebook, FacebookIcon],
+                  ['X / Twitter', social.twitter, XIcon],
+                  ['Instagram', social.instagram, InstagramIcon],
+                  ['LinkedIn', social.linkedin, LinkedInIcon],
+                  ['YouTube', social.youtube, YouTubeIcon],
+                ] as const).filter(([, href]) => href).map(([label, href, Icon]) => (
+                  <a
+                    key={label}
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={label}
+                    title={label}
+                    className="inline-flex h-6 w-6 items-center justify-center rounded-full text-foreground/70 transition-all hover:-translate-y-0.5 hover:text-[color:var(--brand)]"
+                  >
+                    <Icon className="h-3.5 w-3.5" />
+                  </a>
+                ))}
+              </div>
+            )}
+            <Link href="/dashboard" className="transition-colors hover:text-foreground">
+              Espace rédaction
+            </Link>
+          </div>
         </div>
       </div>
 

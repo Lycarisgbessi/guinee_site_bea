@@ -61,6 +61,7 @@ export async function POST(req: Request) {
     data: {
       title,
       slug,
+      kicker: body?.kicker || null,
       subtitle: body?.subtitle || null,
       chapo: body?.chapo || null,
       contentJson,

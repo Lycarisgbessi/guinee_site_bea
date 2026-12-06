@@ -54,6 +54,7 @@ model Article {
   id              String    @id @default(cuid())
   title           String
   slug            String    @unique
+  kicker          String? // surtitre — ligne d'accroche au-dessus du titre
   subtitle        String? // sous-titre
   chapo           String? // chapô
   contentJson     String    @default("{}") // contenu structuré Tiptap JSON

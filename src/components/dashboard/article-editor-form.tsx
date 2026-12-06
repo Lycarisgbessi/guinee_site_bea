@@ -19,6 +19,7 @@ export interface ArticleData {
   id?: string
   title: string
   slug?: string
+  kicker?: string | null
   subtitle?: string | null
   chapo?: string | null
   contentJson?: object
@@ -182,8 +183,14 @@ export function ArticleEditorForm({ initial, isNew }: { initial: ArticleData; is
       </div>
 
       <div className="grid gap-5 lg:grid-cols-[1fr_320px]">
-        {/* Colonne principale */}
+        {/* Colonne principale — hiérarchie éditoriale : surtitre → titre → sous-titre → chapô */}
         <div className="space-y-4">
+          <input
+            value={form.kicker ?? ''}
+            onChange={(e) => set('kicker', e.target.value)}
+            placeholder="Surtitre — la ligne d’accroche au-dessus du titre (ex. REPORTAGE EXCLUSIF)"
+            className={`${inputCls} text-[13px] font-semibold uppercase tracking-[0.12em] text-[color:var(--brand)]`}
+          />
           <input
             value={form.title}
             onChange={(e) => set('title', e.target.value)}
@@ -200,7 +207,7 @@ export function ArticleEditorForm({ initial, isNew }: { initial: ArticleData; is
             value={form.chapo ?? ''}
             onChange={(e) => set('chapo', e.target.value)}
             rows={2}
-            placeholder="Chapô — le paragraphe d’accroche qui résume l’article (facultatif, mais recommandé)"
+            placeholder="Chapô — le paragraphe d’accroche qui résume l’article (affiché en gras italique, facultatif mais recommandé)"
             className={`${inputCls} resize-y leading-relaxed`}
           />
 
@@ -278,10 +285,12 @@ export function ArticleEditorForm({ initial, isNew }: { initial: ArticleData; is
                   </button>
                 </div>
               )}
-              <label className="flex items-center justify-between gap-3 pt-1">
-                <span className="text-[13px] font-medium">À la une (accueil)</span>
-                <Switch checked={form.featured ?? false} onCheckedChange={(v) => set('featured', v)} />
-              </label>
+              {/* À la une automatique : le dernier article publié est toujours
+                  en tête de l'accueil — aucun réglage nécessaire. */}
+              <p className="rounded-md bg-secondary/60 px-3 py-2 text-[12px] leading-snug text-muted-foreground">
+                <span className="font-semibold text-foreground">À la une automatique :</span> le dernier article publié
+                apparaît toujours en tête de l’accueil, sans réglage.
+              </p>
               <label className="flex items-center justify-between gap-3">
                 <span className="text-[13px] font-medium">Commentaires activés</span>
                 <Switch checked={form.commentsEnabled ?? true} onCheckedChange={(v) => set('commentsEnabled', v)} />
