@@ -1,0 +1,212 @@
+[
+  {
+    "id": "[desktop] Gras",
+    "ok": false,
+    "detail": ""
+  },
+  {
+    "id": "[desktop] Italique",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "id": "[desktop] Souligné",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "id": "[desktop] Barré",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "id": "[desktop] Surligné",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "id": "[desktop] Titre H2",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "id": "[desktop] Titre H3",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "id": "[desktop] Liste à puces",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "id": "[desktop] Liste numérotée",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "id": "[desktop] Citation",
+    "ok": false,
+    "detail": ""
+  },
+  {
+    "id": "[desktop] Séparateur (inséré sans effacer le texte)",
+    "ok": true,
+    "detail": "nœuds 5→5"
+  },
+  {
+    "id": "[desktop] Insérer un lien",
+    "ok": false,
+    "detail": ""
+  },
+  {
+    "id": "[desktop] Ajout d'image : médiathèque ouverte",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "id": "[desktop] Dialog image se referme proprement",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "id": "[desktop] Dialog vidéo YouTube",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "id": "[desktop] Collage : phrase recollée",
+    "ok": true,
+    "detail": "« Le ministre a annoncé la construction de trois écoles dans la région » (2 paragraphe(s))"
+  },
+  {
+    "id": "[tactile] Gras",
+    "ok": false,
+    "detail": ""
+  },
+  {
+    "id": "[tactile] Italique",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "id": "[tactile] Souligné",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "id": "[tactile] Barré",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "id": "[tactile] Surligné",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "id": "[tactile] Titre H2",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "id": "[tactile] Titre H3",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "id": "[tactile] Liste à puces",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "id": "[tactile] Liste numérotée",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "id": "[tactile] Citation",
+    "ok": false,
+    "detail": ""
+  },
+  {
+    "id": "[tactile] Séparateur (inséré sans effacer le texte)",
+    "ok": true,
+    "detail": "nœuds 5→5"
+  },
+  {
+    "id": "[tactile] Insérer un lien",
+    "ok": false,
+    "detail": ""
+  },
+  {
+    "id": "[tactile] Ajout d'image : médiathèque ouverte",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "id": "[tactile] Dialog image se referme proprement",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "id": "[tactile] Dialog vidéo YouTube",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "id": "[tactile] Collage : phrase recollée",
+    "ok": true,
+    "detail": "« Le ministre a annoncé la construction de trois écoles dans la région » (2 paragraphe(s))"
+  },
+  {
+    "id": "Publication de test créée (surtitre + chapô)",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "id": "Surtitre affiché au-dessus du titre",
+    "ok": false,
+    "detail": ""
+  },
+  {
+    "id": "Chapô en gras",
+    "ok": false,
+    "detail": ""
+  },
+  {
+    "id": "Chapô en italique",
+    "ok": false,
+    "detail": ""
+  },
+  {
+    "id": "À la une AUTOMATIQUE : dernier publié en héros",
+    "ok": false,
+    "detail": ""
+  },
+  {
+    "id": "Réseaux sociaux visibles en haut",
+    "ok": false,
+    "detail": ""
+  },
+  {
+    "id": "Réseaux sociaux dans le footer",
+    "ok": false,
+    "detail": ""
+  },
+  {
+    "id": "Contact synchronisé : footer reflète le réglage",
+    "ok": false,
+    "detail": "footer = undefined"
+  },
+  {
+    "id": "Corbeille : article retiré du site",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "id": "Corbeille : article restauré",
+    "ok": true,
+    "detail": ""
+  }
+]

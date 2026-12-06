@@ -3,7 +3,7 @@ import { Mail, Phone } from 'lucide-react'
 
 import { siteMonogram } from '@/lib/shared'
 import { NewsletterForm } from './newsletter-form'
-import { FacebookIcon, InstagramIcon, LinkedInIcon, SOCIAL_BRAND_COLORS, XIcon, YouTubeIcon } from './social-icons'
+import { FacebookIcon, InstagramIcon, LinkedInIcon, XIcon, YouTubeIcon } from './social-icons'
 
 export interface FooterData {
   siteName: string
@@ -26,12 +26,29 @@ export interface FooterData {
 /** Footer riche : rubriques, liens légaux, réseaux sociaux, newsletter (§5.8) */
 export function SiteFooter({ data }: { data: FooterData }) {
   const monogram = siteMonogram(data.siteName)
+  // Survols en CSS pur : ce composant est rendu côté serveur (les handlers
+  // JS y sont interdits — ils faisaient planter toutes les pages publiques).
   const socials = [
-    { href: data.social.facebook, label: 'Facebook', Icon: FacebookIcon },
-    { href: data.social.twitter, label: 'X / Twitter', Icon: XIcon },
-    { href: data.social.instagram, label: 'Instagram', Icon: InstagramIcon },
-    { href: data.social.linkedin, label: 'LinkedIn', Icon: LinkedInIcon },
-    { href: data.social.youtube, label: 'YouTube', Icon: YouTubeIcon },
+    {
+      href: data.social.facebook, label: 'Facebook', Icon: FacebookIcon,
+      hover: 'hover:bg-[#1877F2] hover:border-[#1877F2]',
+    },
+    {
+      href: data.social.twitter, label: 'X / Twitter', Icon: XIcon,
+      hover: 'hover:bg-[#0f1419] hover:border-[#0f1419]',
+    },
+    {
+      href: data.social.instagram, label: 'Instagram', Icon: InstagramIcon,
+      hover: 'hover:bg-[#E1306C] hover:border-[#E1306C]',
+    },
+    {
+      href: data.social.linkedin, label: 'LinkedIn', Icon: LinkedInIcon,
+      hover: 'hover:bg-[#0A66C2] hover:border-[#0A66C2]',
+    },
+    {
+      href: data.social.youtube, label: 'YouTube', Icon: YouTubeIcon,
+      hover: 'hover:bg-[#FF0000] hover:border-[#FF0000]',
+    },
   ].filter((s) => s.href)
 
   return (
@@ -57,7 +74,7 @@ export function SiteFooter({ data }: { data: FooterData }) {
           <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{data.footerText}</p>
           {socials.length > 0 && (
             <div className="mt-5 flex flex-wrap gap-2.5">
-              {socials.map(({ href, label, Icon }) => (
+              {socials.map(({ href, label, Icon, hover }) => (
                 <a
                   key={label}
                   href={href}
@@ -65,16 +82,7 @@ export function SiteFooter({ data }: { data: FooterData }) {
                   rel="noopener noreferrer"
                   aria-label={label}
                   title={label}
-                  className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-border/70 bg-card text-foreground/80 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:text-white hover:shadow-[0_10px_24px_-10px_var(--social-c)]"
-                  style={{ ['--social-c' as string]: SOCIAL_BRAND_COLORS[label] ?? 'var(--brand)' }}
-                  onMouseEnter={(e) => {
-                    ;(e.currentTarget as HTMLElement).style.background = SOCIAL_BRAND_COLORS[label] ?? 'var(--brand)'
-                    ;(e.currentTarget as HTMLElement).style.borderColor = SOCIAL_BRAND_COLORS[label] ?? 'var(--brand)'
-                  }}
-                  onMouseLeave={(e) => {
-                    ;(e.currentTarget as HTMLElement).style.background = ''
-                    ;(e.currentTarget as HTMLElement).style.borderColor = ''
-                  }}
+                  className={`inline-flex h-11 w-11 items-center justify-center rounded-full border border-border/70 bg-card text-foreground/80 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:text-white hover:shadow-lg ${hover}`}
                 >
                   <Icon className="h-5 w-5" />
                 </a>
