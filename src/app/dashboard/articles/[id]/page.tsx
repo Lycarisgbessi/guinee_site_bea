@@ -50,6 +50,7 @@ export default function EditArticlePage() {
         id: a.id,
         title: a.title,
         slug: a.slug,
+        kicker: a.kicker,
         subtitle: a.subtitle,
         chapo: a.chapo,
         contentJson: a.contentJson ? JSON.parse(a.contentJson) : { type: 'doc', content: [] },
