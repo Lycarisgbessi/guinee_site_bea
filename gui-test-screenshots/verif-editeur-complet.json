@@ -1,7 +1,7 @@
 [
   {
     "id": "[desktop] Gras",
-    "ok": false,
+    "ok": true,
     "detail": ""
   },
   {
@@ -46,17 +46,17 @@
   },
   {
     "id": "[desktop] Citation",
-    "ok": false,
+    "ok": true,
     "detail": ""
   },
   {
     "id": "[desktop] Séparateur (inséré sans effacer le texte)",
     "ok": true,
-    "detail": "nœuds 5→5"
+    "detail": "nœuds 11→11"
   },
   {
     "id": "[desktop] Insérer un lien",
-    "ok": false,
+    "ok": true,
     "detail": ""
   },
   {
@@ -81,7 +81,7 @@
   },
   {
     "id": "[tactile] Gras",
-    "ok": false,
+    "ok": true,
     "detail": ""
   },
   {
@@ -126,17 +126,17 @@
   },
   {
     "id": "[tactile] Citation",
-    "ok": false,
+    "ok": true,
     "detail": ""
   },
   {
     "id": "[tactile] Séparateur (inséré sans effacer le texte)",
     "ok": true,
-    "detail": "nœuds 5→5"
+    "detail": "nœuds 11→11"
   },
   {
     "id": "[tactile] Insérer un lien",
-    "ok": false,
+    "ok": true,
     "detail": ""
   },
   {
@@ -166,28 +166,28 @@
   },
   {
     "id": "Surtitre affiché au-dessus du titre",
-    "ok": false,
+    "ok": true,
     "detail": ""
   },
   {
     "id": "Chapô en gras",
-    "ok": false,
+    "ok": true,
     "detail": ""
   },
   {
     "id": "Chapô en italique",
-    "ok": false,
+    "ok": true,
     "detail": ""
   },
   {
     "id": "À la une AUTOMATIQUE : dernier publié en héros",
-    "ok": false,
-    "detail": ""
+    "ok": true,
+    "detail": "TEST corrections complètesil y a 3 min"
   },
   {
     "id": "Réseaux sociaux visibles en haut",
     "ok": false,
-    "detail": ""
+    "detail": "Facebook, Guinée+ — Accueil"
   },
   {
     "id": "Réseaux sociaux dans le footer",
@@ -197,7 +197,7 @@
   {
     "id": "Contact synchronisé : footer reflète le réglage",
     "ok": false,
-    "detail": "footer = undefined"
+    "detail": "footer = +224 625 37 54 09"
   },
   {
     "id": "Corbeille : article retiré du site",

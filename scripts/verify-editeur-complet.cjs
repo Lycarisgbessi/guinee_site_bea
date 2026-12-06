@@ -62,32 +62,32 @@ async function testEditorButtons(page, tag) {
   const pm = page.locator('.ProseMirror')
   await pm.type('Ceci est un mot de test')
 
-  // Marques de texte sur le dernier mot
-  await pm.locator('text=mot').last().dblclick()
+  // Marques de texte : le mot est tapé isolément puis sélectionné au clavier
+  // (Shift+Home) — sélection fiable, indépendante du double-clic.
+  async function typeWordAndSelect(word) {
+    await pm.press('End')
+    await pm.press('Enter')
+    await pm.type(word)
+    await pm.press('Shift+Home')
+  }
+
+  await typeWordAndSelect('GrasIci')
   await page.click('button[aria-label="Gras"]')
   check(`[${tag}] Gras`, await page.evaluate(() => !!document.querySelector('.ProseMirror strong')))
 
-  await pm.type(' ')
-  await pm.type('italique')
-  await pm.locator('text=italique').last().dblclick()
+  await typeWordAndSelect('ItaliqueIci')
   await page.click('button[aria-label="Italique"]')
   check(`[${tag}] Italique`, await page.evaluate(() => !!document.querySelector('.ProseMirror em')))
 
-  await pm.type(' ')
-  await pm.type('souligne')
-  await pm.locator('text=souligne').last().dblclick()
+  await typeWordAndSelect('SouligneIci')
   await page.click('button[aria-label="Souligné"]')
   check(`[${tag}] Souligné`, await page.evaluate(() => !!document.querySelector('.ProseMirror u')))
 
-  await pm.type(' ')
-  await pm.type('barre')
-  await pm.locator('text=barre').last().dblclick()
+  await typeWordAndSelect('BarreIci')
   await page.click('button[aria-label="Barré"]')
   check(`[${tag}] Barré`, await page.evaluate(() => !!document.querySelector('.ProseMirror s')))
 
-  await pm.type(' ')
-  await pm.type('surligne')
-  await pm.locator('text=surligne').last().dblclick()
+  await typeWordAndSelect('SurligneIci')
   await page.click('button[aria-label="Surligné"]')
   check(`[${tag}] Surligné`, await page.evaluate(() => !!document.querySelector('.ProseMirror mark')))
 
@@ -116,7 +116,9 @@ async function testEditorButtons(page, tag) {
   await page.click('button[aria-label="Liste numérotée"]')
   check(`[${tag}] Liste numérotée`, await page.evaluate(() => !!document.querySelector('.ProseMirror ol li')))
 
+  // Sortie de la liste (Entrée ×2) avant la citation
   await pm.press('End')
+  await pm.press('Enter')
   await pm.press('Enter')
   await pm.type('Une citation célèbre')
   await page.click('button[aria-label="Citation"]')
@@ -134,10 +136,7 @@ async function testEditorButtons(page, tag) {
   check(`[${tag}] Séparateur (inséré sans effacer le texte)`, after.hr && after.children >= before, `nœuds ${before}→${after.children}`)
 
   // Lien
-  await pm.press('End')
-  await pm.press('Enter')
-  await pm.type('cliquez ici sugg')
-  await pm.locator('text=cliquez ici sugg').last().dblclick()
+  await typeWordAndSelect('LienIci')
   await page.click('button[aria-label="Lien"]')
   await page.fill('input[placeholder="https://…"]', 'https://www.guineeplus.info')
   await page.click('button:has-text("Appliquer")')
