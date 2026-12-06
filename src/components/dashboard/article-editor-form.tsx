@@ -118,6 +118,10 @@ export function ArticleEditorForm({ initial, isNew }: { initial: ArticleData; is
   }
 
   async function publishNow() {
+    if (!form.categoryIds || form.categoryIds.length === 0) {
+      // Non bloquant : rappel éditorial — la rubrique conditionne l'affichage
+      toast('Pensez à sélectionner une rubrique (colonne de droite) pour que l’article apparaisse au bon endroit.', { duration: 7000 })
+    }
     const article = await save({ status: 'PUBLISHED', publishedAt: new Date().toISOString() })
     if (article) {
       toast.success('Article publié ! Il est visible sur le site en quelques secondes.')
@@ -410,20 +414,26 @@ export function ArticleEditorForm({ initial, isNew }: { initial: ArticleData; is
           </Section>
 
           <Section title="Rubriques">
-            <div className="nice-scroll max-h-40 space-y-1.5 overflow-y-auto pr-1">
+            <p className="mb-2 text-[11.5px] text-muted-foreground">
+              Sans rubrique, l’article n’apparaît dans aucune page de rubrique.
+            </p>
+            <div className="nice-scroll max-h-44 space-y-1 overflow-y-auto pr-1">
               {categories.map((c) => (
-                <label key={c.id} className="flex cursor-pointer items-center gap-2.5 text-[13px]">
+                <label key={c.id} className="flex cursor-pointer items-center gap-2.5 rounded-md px-2 py-2.5 text-[13px] transition-colors hover:bg-secondary">
                   <input
                     type="checkbox"
-                    className="h-4 w-4 accent-[color:var(--brand)]"
+                    className="h-5 w-5 shrink-0 accent-[color:var(--brand)]"
                     checked={form.categoryIds?.includes(c.id) ?? false}
                     onChange={(e) => {
                       const ids = form.categoryIds ?? []
                       set('categoryIds', e.target.checked ? [...ids, c.id] : ids.filter((i) => i !== c.id))
                     }}
                   />
-                  <span className="inline-block h-2.5 w-2.5 rounded-full" style={{ background: c.color || '#888' }} />
-                  {c.name}
+                  <span className="inline-block h-2.5 w-2.5 shrink-0 rounded-full" style={{ background: c.color || '#888' }} />
+                  <span className="flex-1">{c.name}</span>
+                  {form.categoryIds?.includes(c.id) && (
+                    <span className="text-[10px] font-bold uppercase tracking-wide text-[color:var(--brand)]">✓</span>
+                  )}
                 </label>
               ))}
               {categories.length === 0 && <p className="text-xs text-muted-foreground">Aucune rubrique. Créez-en une d’abord.</p>}

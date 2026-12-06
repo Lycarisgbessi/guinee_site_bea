@@ -58,14 +58,15 @@ async function uploadAndInsert(editor: Editor, files: File[]) {
 }
 
 const btnCls =
-  'inline-flex h-8 w-8 items-center justify-center rounded-md text-foreground/70 transition-colors hover:bg-secondary hover:text-foreground data-[active=true]:bg-[color:var(--brand)]/10 data-[active=true]:text-[color:var(--brand)]'
+  'inline-flex h-10 w-10 items-center justify-center rounded-md text-foreground/70 transition-colors hover:bg-secondary hover:text-foreground data-[active=true]:bg-[color:var(--brand)]/10 data-[active=true]:text-[color:var(--brand)] active:bg-secondary'
 
 /**
- * Bouton d'outil. `onMouseDown` preventDefault est INDISPENSABLE : sans lui,
- * l'appui sur le bouton vole le focus à l'éditeur (la sélection s'effondre,
- * le clavier virtuel se referme sur mobile) et la commande s'applique au
- * mauvais endroit — c'est la cause des titres/listes/citations/séparateurs
- * « qui ne marchent pas » signalés depuis le téléphone.
+ * Bouton d'outil. preventDefault sur pointerdown ET mousedown est
+ * INDISPENSABLE : sans lui, l'appui sur le bouton vole le focus à
+ * l'éditeur (la sélection s'effondre, le clavier virtuel se referme sur
+ * mobile) et la commande s'applique au mauvais endroit — c'est la cause
+ * des titres/listes/citations « qui ne marchent pas » sur téléphone.
+ * pointerdown couvre le tactile réel (iOS/Android), mousedown le reste.
  */
 function ToolBtn({
   label,
@@ -85,6 +86,7 @@ function ToolBtn({
       title={label}
       className={btnCls}
       data-active={active}
+      onPointerDown={(e) => e.preventDefault()}
       onMouseDown={(e) => e.preventDefault()}
       onClick={onClick}
     >
