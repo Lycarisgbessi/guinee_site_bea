@@ -4,7 +4,7 @@ import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
 import { useEffect, useState } from 'react'
 import {
-  FileText, FolderTree, Home, Image as ImageIcon, Inbox, LayoutDashboard,
+  FileText, FolderTree, Home, Image as ImageIcon, Inbox, KeyRound, LayoutDashboard,
   LogOut, Mail, Megaphone, Menu, MessageSquare, Moon, Newspaper, Settings, Sun, Tag, X,
 } from 'lucide-react'
 import { useTheme } from 'next-themes'
@@ -24,6 +24,8 @@ const NAV = [
   { href: '/dashboard/newsletter', label: 'Newsletter', icon: Mail },
   { href: '/dashboard/publicites', label: 'Publicités', icon: Megaphone },
   { href: '/dashboard/parametres', label: 'Paramètres', icon: Settings },
+  // Accès direct au changement de mot de passe (visible sur tous les écrans)
+  { href: '/dashboard/parametres?tab=profil', label: 'Mon profil & mot de passe', icon: KeyRound },
 ]
 
 /** Coque du tableau de bord : navigation latérale + barre utilisateur (§6) */
@@ -159,9 +161,9 @@ export function DashboardShell({
             <Link
               href="/dashboard/parametres?tab=profil"
               title="Modifier mon profil ou mon mot de passe"
-              className="hidden items-center gap-2.5 rounded-full py-1 pl-3 pr-1 transition-colors hover:bg-secondary sm:flex"
+              className="flex items-center rounded-full py-1 pl-2 pr-1 transition-colors hover:bg-secondary sm:gap-2.5 sm:pl-3"
             >
-              <span className="text-right">
+              <span className="hidden text-right sm:block">
                 <p className="text-[13px] font-semibold leading-none">{userName}</p>
                 <p className="mt-0.5 text-[10.5px] uppercase tracking-wide text-muted-foreground">{userRole}</p>
               </span>

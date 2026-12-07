@@ -186,12 +186,12 @@
   },
   {
     "id": "Réseaux sociaux visibles en haut",
-    "ok": false,
-    "detail": "Facebook, Guinée+ — Accueil"
+    "ok": true,
+    "detail": "Facebook, Instagram, YouTube, Guinée+ — Accueil"
   },
   {
     "id": "Réseaux sociaux dans le footer",
-    "ok": false,
+    "ok": true,
     "detail": ""
   },
   {
