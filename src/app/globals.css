@@ -87,10 +87,10 @@
   --brand: #e02310;
   --brand-foreground: #ffffff;
   --brand-deep: #b71808;
-  --brand-green: #01b458;
-  --brand-green-deep: #009a4b;
-  --brand-gold: #edb405;
-  --brand-gold-deep: #d1a004;
+  --brand-green: #0aa02e;
+  --brand-green-deep: #07862a;
+  --brand-gold: #f5bd08;
+  --brand-gold-deep: #d9a303;
 }
 
 .dark {
@@ -130,10 +130,10 @@
   --brand: #ff5a45;
   --brand-foreground: #1a1512;
   --brand-deep: #e02310;
-  --brand-green: #02c963;
-  --brand-green-deep: #01b458;
-  --brand-gold: #ffc81e;
-  --brand-gold-deep: #edb405;
+  --brand-green: #12c947;
+  --brand-green-deep: #0aa02e;
+  --brand-gold: #ffd23a;
+  --brand-gold-deep: #f5bd08;
 }
 
 @layer base {

@@ -59,8 +59,9 @@ export function SiteFooter({ data }: { data: FooterData }) {
         <div>
           <div className="flex items-center gap-2.5">
             {data.logoUrl ? (
-               
-              <img src={data.logoUrl} alt={`${data.siteName} — logo`} className="h-9 w-auto max-w-[180px] object-contain" />
+              <span className="flex items-center rounded-lg bg-white px-2 py-1 shadow-[0_1px_6px_rgba(0,0,0,0.10)] ring-1 ring-black/5">
+                <img src={data.logoUrl} alt={`${data.siteName} — logo`} className="h-11 w-auto max-w-[230px] object-contain" />
+              </span>
             ) : (
               <span
                 className="flex h-9 w-9 items-center justify-center rounded-md font-display text-xl font-bold"
@@ -69,7 +70,7 @@ export function SiteFooter({ data }: { data: FooterData }) {
                 {monogram}
               </span>
             )}
-            <span className="font-display text-2xl font-bold">{data.siteName}</span>
+            {data.logoUrl ? null : <span className="font-display text-2xl font-bold">{data.siteName}</span>}
           </div>
           <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{data.footerText}</p>
           {socials.length > 0 && (

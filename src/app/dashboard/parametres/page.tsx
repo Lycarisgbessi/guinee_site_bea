@@ -1,10 +1,12 @@
 'use client'
 
-import { useCallback, useEffect, useState } from 'react'
-import { Activity, Database, Eye, EyeOff, KeyRound, Loader2, Palette, Plus, Save, Trash2 } from 'lucide-react'
+import { useCallback, useEffect, useRef, useState } from 'react'
+import { Activity, Database, Eye, EyeOff, ImageIcon, KeyRound, Loader2, Palette, Plus, Save, Trash2, UploadCloud } from 'lucide-react'
 import { toast } from 'sonner'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { Switch } from '@/components/ui/switch'
+import { MediaPicker } from '@/components/dashboard/media-picker'
+import { uploadFile } from '@/lib/upload-client'
 import { formatDateFr } from '@/lib/shared'
 
 const inputCls = 'w-full rounded-md border border-input bg-background px-3 py-2 text-sm outline-none focus:border-brand'
@@ -44,6 +46,10 @@ export default function SettingsPage() {
   const [pwd, setPwd] = useState({ current: '', next: '', confirm: '' })
   const [showPwd, setShowPwd] = useState(false)
   const [changingPwd, setChangingPwd] = useState(false)
+  // Gestion du logo du site (aperçu + médiathèque + import local)
+  const [logoPickerOpen, setLogoPickerOpen] = useState(false)
+  const [uploadingLogo, setUploadingLogo] = useState(false)
+  const logoInputRef = useRef<HTMLInputElement>(null)
   const [dbSize, setDbSize] = useState<DbSizeInfo | null>(null)
   const [runningMaintenance, setRunningMaintenance] = useState(false)
   // Onglet actif — pré-sélectionnable via l'URL (?tab=profil) pour les raccourcis du shell
@@ -236,7 +242,64 @@ export default function SettingsPage() {
                 <input value={settings.site_slogan ?? ''} onChange={(e) => set('site_slogan', e.target.value)} className={inputCls} />
               </Field>
               <Field label="Logo (URL)" hint="Laissez vide pour un monogramme dérivé du nom du site. Importez une image dans la Médiathèque puis collez son URL.">
-                <input value={settings.site_logo ?? ''} onChange={(e) => set('site_logo', e.target.value)} className={inputCls} />
+                <Field label="Logo du site" hint="Format large conseillé (ratio ~3:2), fond blanc ou transparent. Il apparaît dans l'en-tête, le pied de page et ce tableau de bord.">
+                  {settings.site_logo ? (
+                    <img
+                      src={settings.site_logo}
+                      alt="Logo actuel du site"
+                      className="mb-2 h-16 w-auto max-w-[240px] rounded-md border border-border bg-white object-contain p-1"
+                    />
+                  ) : null}
+                  <input value={settings.site_logo ?? ''} onChange={(e) => set('site_logo', e.target.value)} className={inputCls} placeholder="https://… ou /brand/…" />
+                  <div className="mt-2 flex flex-wrap gap-2">
+                    <button
+                      type="button"
+                      onClick={() => setLogoPickerOpen(true)}
+                      className="inline-flex h-9 items-center gap-1.5 rounded-md border border-border px-3 text-[13px] font-medium transition-colors hover:border-brand hover:text-brand"
+                    >
+                      <ImageIcon className="h-4 w-4" /> Médiathèque
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => logoInputRef.current?.click()}
+                      disabled={uploadingLogo}
+                      className="inline-flex h-9 items-center gap-1.5 rounded-md border border-border px-3 text-[13px] font-medium transition-colors hover:border-brand hover:text-brand disabled:opacity-60"
+                    >
+                      {uploadingLogo ? <Loader2 className="h-4 w-4 animate-spin" /> : <UploadCloud className="h-4 w-4" />}
+                      Importer depuis l'appareil
+                    </button>
+                    {settings.site_logo && (
+                      <button
+                        type="button"
+                        onClick={() => set('site_logo', '')}
+                        className="inline-flex h-9 items-center rounded-md border border-border px-3 text-[13px] text-destructive transition-colors hover:border-destructive"
+                      >
+                        Retirer
+                      </button>
+                    )}
+                  </div>
+                  <input
+                    ref={logoInputRef}
+                    type="file"
+                    accept="image/*"
+                    className="hidden"
+                    onChange={async (e) => {
+                      const file = e.target.files?.[0]
+                      if (logoInputRef.current) logoInputRef.current.value = ''
+                      if (!file) return
+                      setUploadingLogo(true)
+                      try {
+                        const media = await uploadFile(file)
+                        set('site_logo', media.url)
+                        toast.success('Logo importé — pensez à enregistrer.')
+                      } catch (err) {
+                        toast.error(err instanceof Error ? err.message : "Échec de l'import")
+                      } finally {
+                        setUploadingLogo(false)
+                      }
+                    }}
+                  />
+                </Field>
               </Field>
               <Field label="Email de la rédaction">
                 <input value={settings.contact_email ?? ''} onChange={(e) => set('contact_email', e.target.value)} className={inputCls} />
@@ -620,6 +683,16 @@ export default function SettingsPage() {
       <p className="flex items-center gap-1.5 text-xs text-muted-foreground">
         <Palette className="h-3.5 w-3.5" /> Tous ces réglages sont stockés en base et appliqués au site public sans redéploiement.
       </p>
+
+      {/* Sélecteur de média pour le logo */}
+      <MediaPicker
+        open={logoPickerOpen}
+        onOpenChange={setLogoPickerOpen}
+        onSelect={(media) => {
+          set('site_logo', media.url)
+          toast.success('Logo choisi — pensez à enregistrer.')
+        }}
+      />
     </div>
   )
 }

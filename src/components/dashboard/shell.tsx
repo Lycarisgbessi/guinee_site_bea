@@ -74,7 +74,9 @@ export function DashboardShell({
       <aside className="fixed inset-y-0 left-0 z-40 hidden w-60 flex-col border-r border-border bg-card lg:flex">
         <div className="flex h-16 items-center gap-2.5 border-b border-border px-5">
           {logoUrl ? (
-            <img src={logoUrl} alt={`${siteName} — logo`} className="h-8 w-8 rounded-md object-cover" />
+            <span className="flex items-center rounded-md bg-white px-1.5 py-1 ring-1 ring-black/5">
+              <img src={logoUrl} alt={`${siteName} — logo`} className="h-8 w-auto max-w-[76px] object-contain" />
+            </span>
           ) : (
             <span className="flex h-8 w-8 items-center justify-center rounded-md font-display text-lg font-bold" style={{ background: 'var(--brand)', color: 'var(--brand-foreground)' }}>
               {siteMonogram(siteName)}

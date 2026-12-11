@@ -446,11 +446,13 @@ export function SiteHeader({
             {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
 
-          {/* Logo (image personnalisée si définie dans les paramètres, sinon monogramme) */}
-          <Link href="/" className="flex items-center gap-2.5 py-3" aria-label={`${siteName} — Accueil`}>
+          {/* Logo (image personnalisée si définie dans les paramètres, sinon monogramme).
+              Chip blanc : le logo officiel a un fond blanc, il reste lisible en mode sombre. */}
+          <Link href="/" className="flex items-center gap-2.5 py-2" aria-label={`${siteName} — Accueil`}>
             {logoUrl ? (
-               
-              <img src={logoUrl} alt={`${siteName} — logo`} className="h-9 w-auto max-w-[180px] object-contain" />
+              <span className="flex items-center rounded-lg bg-white px-2 py-1 shadow-[0_1px_6px_rgba(0,0,0,0.10)] ring-1 ring-black/5">
+                <img src={logoUrl} alt={`${siteName} — logo`} className="h-10 w-auto max-w-[210px] object-contain" />
+              </span>
             ) : (
               <span
                 className="flex h-9 w-9 items-center justify-center rounded-md font-display text-xl font-bold"
@@ -459,7 +461,7 @@ export function SiteHeader({
                 {monogram}
               </span>
             )}
-            <span className="font-display text-[25px] font-bold leading-none tracking-tight">{siteName}</span>
+            {logoUrl ? null : <span className="font-display text-[25px] font-bold leading-none tracking-tight">{siteName}</span>}
           </Link>
 
           {/* Navigation desktop : rubriques (méga-menu) + liens éditoriaux.
