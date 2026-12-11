@@ -143,7 +143,7 @@ export async function saveMedia(
   // Production serverless : disque non écrivable → stockage en base
   if (process.env.NODE_ENV === 'production' && !process.env.MEDIA_ALLOW_LOCAL_DISK) {
     const blob = await db.mediaBlob.create({
-      data: { mime: mimeFromExt(opts.ext), data: buffer },
+      data: { mime: mimeFromExt(opts.ext), data: new Uint8Array(buffer) },
     })
     return {
       url: `/api/media/${blob.id}`,
